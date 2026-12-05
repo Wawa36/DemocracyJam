@@ -31,6 +31,9 @@ public class UI_Box : MonoBehaviour
 	}
 	int m_carouselIndex = 0;
 
+	[SerializeField]
+	Color m_grey;
+
 	public void Initialize()
 	{
 		Next();
@@ -69,9 +72,9 @@ public class UI_Box : MonoBehaviour
 	{
 		foreach (var image in m_carousel)
 		{
-			image.gameObject.GetComponent<Image>().color = Color.white;
+			image.gameObject.GetComponent<Image>().color = m_grey;
 		}
-		m_carousel[i].gameObject.GetComponent<Image>().color = Color.green;
+		m_carousel[i].gameObject.GetComponent<Image>().color = Color.white;
 
 		m_texture.texture = m_currentPost.m_images[i];
 	}
