@@ -33,17 +33,9 @@ public class UI_Box : MonoBehaviour
 
 	private void ResetTemplate()
 	{
-		for (int i = 0; i < m_carousel.Length; i++)
-		{
-			if (i < m_currentPost.m_images.Length)
-			{
-				m_carousel[i].gameObject.SetActive(true);
-			}
-			else
-			{
-				m_carousel[i].gameObject.SetActive(false);
-			}
-		}
+		UpdateLiked(m_currentPost.Liked);
+
+		SetCarouselDots();
 
 		CarouselIndex = 0;
 	}
@@ -70,24 +62,60 @@ public class UI_Box : MonoBehaviour
 
 	void SetToCarousel(int i)
 	{
+		foreach (var image in m_carousel)
+		{
+			image.gameObject.GetComponent<Image>().color = Color.white;
+		}
+		m_carousel[i].gameObject.GetComponent<Image>().color = Color.green;
+
 		m_texture.texture = m_currentPost.m_images[i];
 	}
 
 	public void Like()
 	{
-		m_liked.gameObject.SetActive(true);
-		m_notLiked.gameObject.SetActive(false);
+		m_currentPost.Liked = !m_currentPost.Liked;
+		UpdateLiked(m_currentPost.Liked);
+
+		if (m_currentPost.Liked)
+		{
+			m_gameManager.m_algorithm.Like(m_currentPost);
+		}
+		else
+		{
+			m_gameManager.m_algorithm.Unlike(m_currentPost);
+		}
 	}
 
-	public void NotLike()
+	void UpdateLiked(bool liked)
 	{
-		m_liked.gameObject.SetActive(false);
-		m_notLiked.gameObject.SetActive(true);
+		m_liked.gameObject.SetActive(liked);
+		m_notLiked.gameObject.SetActive(!liked);
 	}
 
 	void SetToPost(Post post)
 	{
 		m_currentPost = post;
 		ResetTemplate();
+	}
+
+	void SetCarouselDots()
+	{
+		if (m_currentPost.m_images.Length == 1)
+		{
+			m_carousel[0].gameObject.SetActive(false);
+			return;
+		}
+
+		for (int i = 0; i < m_carousel.Length; i++)
+		{
+			if (i < m_currentPost.m_images.Length)
+			{
+				m_carousel[i].gameObject.SetActive(true);
+			}
+			else
+			{
+				m_carousel[i].gameObject.SetActive(false);
+			}
+		}
 	}
 }
