@@ -32,6 +32,12 @@ public class GameManager : MonoBehaviour
 
 	public Post NextPost()
 	{
+		if (!PostIsLastPost(m_box.m_currentPost))
+		{
+			int index = GetIndexOfPreviousPost(m_box.m_currentPost);
+			return m_previousPosts[index + 1];
+		}
+
 		var nextPost = m_algorithm.NextPost(m_remainingPosts);
 		if (nextPost == null)
 		{
@@ -55,6 +61,14 @@ public class GameManager : MonoBehaviour
 		}
 
 		return m_previousPosts[index];
+	}
+
+	bool PostIsLastPost(Post post)
+	{
+		if (m_previousPosts.Count == 0)
+			return true;
+
+		return m_previousPosts[m_previousPosts.Count - 1] == post;
 	}
 
 	int GetIndexOfPreviousPost(Post post)

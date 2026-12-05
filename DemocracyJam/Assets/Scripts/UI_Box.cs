@@ -14,7 +14,7 @@ public class UI_Box : MonoBehaviour
 
 	[SerializeField]
 	GameManager m_gameManager;
-	Post m_currentPost;
+	public Post m_currentPost;
 	int CarouselIndex
 	{
 		get => m_carouselIndex;
@@ -108,6 +108,7 @@ public class UI_Box : MonoBehaviour
 		m_currentPost = post;
 		ResetTemplate();
 	}
+
 
 	void SetCarouselDots()
 	{
