@@ -4,99 +4,87 @@ using UnityEngine;
 public class Algorithm
 {
 	AlgorithmData m_data;
-
+	Dictionary<PostTag, float> scores = new Dictionary<PostTag, float>();
 	public Algorithm(AlgorithmData data)
 	{
 		m_data = data;
 	}
 
-    public int herScore = 1;
-    public int hisScore = 1;
+	int likeValue = 5;
 
-    int likeValue = 5;
-
-    public void Like(Post post)
+	public void Like(Post post)
 	{
-        if (post.tag == PostTag.Her)
-        {
-            herScore += likeValue;
-            Debug.Log("herscore "+herScore);
-        }
-        else
-        {
-            hisScore += likeValue;
-            Debug.Log("hisscore " + hisScore);
-        }
-    }
+		if (!scores.ContainsKey(post.tag))
+			scores.Add(post.tag, 0);
+
+		scores[post.tag] += likeValue;
+	}
 
 	public void Unlike(Post post)
 	{
-        if (post.tag == PostTag.Her)
-        {
-            herScore -= likeValue;
-            Debug.Log("herscore " + herScore);
-        }
-        else
-        {
-            hisScore -= likeValue;
-            Debug.Log("hisscore " + hisScore);
-        }
-    }
+		if (!scores.ContainsKey(post.tag))
+			scores.Add(post.tag, 0);
+
+		scores[post.tag] -= likeValue;
+	}
 
 	public Post NextPost(List<Post> availablePosts)
 	{
-        if (!m_data.m_usedFirstPost)
-        {
-            m_data.m_usedFirstPost = true;
-            return m_data.m_firstPost;
-        }
+		if (!m_data.m_usedFirstPost)
+		{
+			m_data.m_usedFirstPost = true;
+			return m_data.m_firstPost;
+		}
 
-        List<Post> herPosts = new List<Post>();
-        List<Post> hisPosts = new List<Post>();
+		Dictionary<PostTag, List<Post>> posts = new Dictionary<PostTag, List<Post>>();
+		posts.Add(PostTag.Her, new List<Post>());
+		posts.Add(PostTag.His, new List<Post>());
 
-        foreach (Post post in availablePosts)
-        {
-            if (post.tag == PostTag.Her)
-            {
-                herPosts.Add(post);
-            }
-            else
-            {
-                hisPosts.Add(post);
-            }
-        }
+		foreach (Post post in availablePosts)
+		{
+			if (post.tag == PostTag.Neutral)
+			{
+				posts[PostTag.Her].Add(post);
+				posts[PostTag.His].Add(post);
+				continue;
+			}
 
-        //chances
-        float herPercentage = (float)herScore / ((float)herScore + (float)hisScore);
-        Debug.Log("herpercentage " + herPercentage);
+			posts[post.tag].Add(post);
+		}
 
-        float randomValue = Random.value;
-        Debug.Log("randomvalue " + randomValue);
+		//chances
 
-        if (randomValue < herPercentage)
-        {
-            Debug.Log("choose her");
-            if(herPosts.Count != 0)
-            {
-                return herPosts[0];
-            }
-            else
-            {
-                return m_data.m_lastPost;
-            }
-        }
-        else
-        {
-            Debug.Log("choose his");
-            if(herPosts.Count != 0)
-            {
-                return hisPosts[0];
-            }
-            else
-            {
-                return m_data.m_lastPost;
-            }
-        }
+		float herScore = scores.ContainsKey(PostTag.Her) ? scores[PostTag.Her] : 0;
+		float hisScore = scores.ContainsKey(PostTag.His) ? scores[PostTag.His] : 0;
+		float herPercentage = herScore / (herScore + hisScore);
+		Debug.Log("herpercentage " + herPercentage);
+
+		float randomValue = Random.Range(0f, 1f);
+
+		if (randomValue < herPercentage)
+		{
+			Debug.Log("choose her");
+			if (posts[PostTag.Her].Count != 0)
+			{
+				return posts[PostTag.Her][0];
+			}
+			else
+			{
+				return m_data.m_lastPost;
+			}
+		}
+		else
+		{
+			Debug.Log("choose his");
+			if (posts[PostTag.His].Count != 0)
+			{
+				return posts[PostTag.His][0];
+			}
+			else
+			{
+				return m_data.m_lastPost;
+			}
+		}
 	}
 }
 
