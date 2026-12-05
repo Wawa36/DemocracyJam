@@ -20,11 +20,12 @@ public class Algorithm
         if (post.tag == PostTag.Her)
         {
             herScore += likeValue;
-            Debug.Log(herScore);
+            Debug.Log("herscore "+herScore);
         }
         else
         {
             hisScore += likeValue;
+            Debug.Log("hisscore " + hisScore);
         }
     }
 
@@ -33,10 +34,12 @@ public class Algorithm
         if (post.tag == PostTag.Her)
         {
             herScore -= likeValue;
+            Debug.Log("herscore " + herScore);
         }
         else
         {
             hisScore -= likeValue;
+            Debug.Log("hisscore " + hisScore);
         }
     }
 
@@ -64,15 +67,35 @@ public class Algorithm
         }
 
         //chances
-        float herPercentage = herScore / (herScore + hisScore);
+        float herPercentage = (float)herScore / ((float)herScore + (float)hisScore);
+        Debug.Log("herpercentage " + herPercentage);
 
-        if (Random.value < herPercentage)
+        float randomValue = Random.value;
+        Debug.Log("randomvalue " + randomValue);
+
+        if (randomValue < herPercentage)
         {
-            return herPosts[0]; //todo check if still there
+            Debug.Log("choose her");
+            if(herPosts.Count != 0)
+            {
+                return herPosts[0];
+            }
+            else
+            {
+                return m_data.m_lastPost;
+            }
         }
         else
         {
-            return hisPosts[0];
+            Debug.Log("choose his");
+            if(herPosts.Count != 0)
+            {
+                return hisPosts[0];
+            }
+            else
+            {
+                return m_data.m_lastPost;
+            }
         }
 	}
 }
@@ -82,6 +105,7 @@ public class AlgorithmData
 {
 	[SerializeField]
 	public Post m_firstPost;
+	public Post m_lastPost;
 	[System.NonSerialized]
 	public bool m_usedFirstPost = false;
 }
