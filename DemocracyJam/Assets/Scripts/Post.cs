@@ -1,12 +1,17 @@
 using UnityEngine;
 
+public enum PostTag { His, Her };
+
 [CreateAssetMenu(fileName = "Post", menuName = "Scriptable Objects/Post")]
 public class Post : ScriptableObject
 {
 	[SerializeField]
 	public Texture2D[] m_images;
 
-	public bool Liked
+    [SerializeField]
+    public PostTag tag;
+
+    public bool Liked
 	{
 		get => m_liked;
 		set => m_liked = value;
