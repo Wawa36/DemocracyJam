@@ -39,6 +39,7 @@ public class InputTracker
 	}
 	bool m_isDragging = false;
 	Vector3 m_dragStartPosition;
+	float m_lastClickTime = 0f;
 
 	UI_Box m_box;
 
@@ -50,6 +51,14 @@ public class InputTracker
 	public void Update()
 	{
 		IsDragging = Input.GetMouseButton(0);
+
+		if (Input.GetMouseButtonDown(0))
+		{
+			bool isDoubleClick = (Time.time - m_lastClickTime) < 0.2f;
+			m_lastClickTime = Time.time;
+			if (isDoubleClick)
+				m_box.Like();
+		}
 	}
 
 	void OnDragStarted()
@@ -63,7 +72,7 @@ public class InputTracker
 		var dragOffset = dragCurrentPosition.y - m_dragStartPosition.y;
 
 		if (Mathf.Abs(dragOffset) > 50)
-			m_box.Offset(dragOffset);
+			m_box.Offset((dragOffset * 2) / 5);
 	}
 
 	void OnDragEnded()

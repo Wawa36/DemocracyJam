@@ -10,8 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7df47f943d705644d8fd65a43d045368, type: 3}
-  m_Name: HERPosttest
+  m_Name: Intro_Cover
   m_EditorClassIdentifier: Assembly-CSharp::Post
   m_images:
-  - {fileID: 2800000, guid: 474ce57d7c1704418af05d72d996ae5e, type: 3}
-  tag: 1
+  - {fileID: 2800000, guid: 342865cacbd9aad4198809b806116d38, type: 3}
+  tag: 2
+  m_likes: 0
+  m_triggersEvent: 0
+  m_happensAfterEvent: 0
