@@ -133,4 +133,20 @@ public class UI_Box : MonoBehaviour
 			}
 		}
 	}
+
+	public void Offset(float offset)
+	{
+		var rectTransform = GetComponent<RectTransform>();
+		var anchoredPosition = rectTransform.anchoredPosition;
+		anchoredPosition.y = offset;
+		rectTransform.anchoredPosition = anchoredPosition;
+	}
+
+	public void ResetOffset()
+	{
+		var rectTransform = GetComponent<RectTransform>();
+		var anchoredPosition = rectTransform.anchoredPosition;
+		anchoredPosition.y = 0;
+		rectTransform.anchoredPosition = anchoredPosition;
+	}
 }

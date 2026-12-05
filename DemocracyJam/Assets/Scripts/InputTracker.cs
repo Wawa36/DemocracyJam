@@ -17,7 +17,14 @@ public class InputTracker
 		set
 		{
 			if (m_isDragging == value)
+			{
+				if (m_isDragging)
+				{
+					OnDragging();
+				}
+
 				return;
+			}
 
 			m_isDragging = value;
 			if (m_isDragging)
@@ -50,6 +57,15 @@ public class InputTracker
 		m_dragStartPosition = Input.mousePosition;
 	}
 
+	void OnDragging()
+	{
+		var dragCurrentPosition = Input.mousePosition;
+		var dragOffset = dragCurrentPosition.y - m_dragStartPosition.y;
+
+		if (Mathf.Abs(dragOffset) > 50)
+			m_box.Offset(dragOffset);
+	}
+
 	void OnDragEnded()
 	{
 		var dragEndPosition = Input.mousePosition;
@@ -74,6 +90,8 @@ public class InputTracker
 			default:
 				break;
 		}
+
+		m_box.ResetOffset();
 	}
 
 	DragDirection GetDragDirection(Vector3 dragVector)
