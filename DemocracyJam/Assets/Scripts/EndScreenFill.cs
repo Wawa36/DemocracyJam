@@ -31,8 +31,8 @@ public class EndScreenFill : MonoBehaviour
     public void FillScreen(Dictionary<PostTag, int> numberOfPostsShown, Dictionary<PostTag, int> numberOfLikes)
     {
         numberOfPostsInHerFavor.text = numberOfPostsShown[PostTag.Her] + " posts in her favor";
-        numberOfPostsInHisFavor.text = numberOfPostsShown[PostTag.His] + " posts in her favor";
-        numberOfHerPosts.text = numberOfLikes[PostTag.His] + " of her posts";
+        numberOfPostsInHisFavor.text = numberOfPostsShown[PostTag.His] + " posts in his favor";
+        numberOfHerPosts.text = numberOfLikes[PostTag.Her] + " of her posts";
         numberOfHisPosts.text = numberOfLikes[PostTag.His] + " of his posts";
     }
 

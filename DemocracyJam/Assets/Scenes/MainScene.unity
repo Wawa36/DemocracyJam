@@ -217,8 +217,8 @@ RectTransform:
   m_Children:
   - {fileID: 1599713378}
   - {fileID: 1465000908}
-  - {fileID: 348492438}
   - {fileID: 1811901384}
+  - {fileID: 348492438}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -240,10 +240,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   m_algoData:
     m_firstPost: {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
-    m_endquestion: {fileID: 0}
-    m_endscreen: {fileID: 0}
-    m_usedEndQuestion: 0
-    m_usedEndScreen: 0
+    m_usedEnd: 0
+    questionScreen: {fileID: 348492437}
+    endScreen: {fileID: 1811901383}
   m_allPosts:
   - {fileID: 11400000, guid: 555c207ade87c6a47a84eb80dba27244, type: 2}
   - {fileID: 11400000, guid: 6060d2765039295439fd523ebd4f8c9d, type: 2}
@@ -2537,7 +2536,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1244891254}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 348492437}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1244891254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2874,7 +2885,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1380802946}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 348492437}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1380802946
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4064,7 +4087,7 @@ MonoBehaviour:
   - {fileID: 1868263517}
   m_gameManager: {fileID: 28631609}
   m_currentPost: {fileID: 0}
-  m_grey: {r: 0.654088, g: 0.654088, b: 0.654088, a: 0.7176471}
+  m_grey: {r: 0, g: 0, b: 0, a: 0}
 --- !u!224 &6072399202728006175 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1593661360127243292, guid: bdd7e6fb5472bcc4e9e4cae9397b4748, type: 3}

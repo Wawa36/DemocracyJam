@@ -12,10 +12,13 @@ public class Algorithm
 		m_data = data;
 		scores.Add(PostTag.Her, 1);
 		scores.Add(PostTag.His, 1);
+		scores.Add(PostTag.Neutral, 0);
         numberOfPostsShown.Add(PostTag.Her, 0);
         numberOfPostsShown.Add(PostTag.His, 0);
+        numberOfPostsShown.Add(PostTag.Neutral, 0);
         numberOfLikes.Add(PostTag.Her, 0);
         numberOfLikes.Add(PostTag.His, 0);
+        numberOfLikes.Add(PostTag.Neutral, 0);
     }
 
 	int likeValue = 5;
