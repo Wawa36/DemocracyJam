@@ -15,7 +15,7 @@ public class Post : ScriptableObject
 	public string m_likes;
 
 	[SerializeField]
-	int m_allowedAfterPhase = 0;
+	public int m_allowedAfterPhase = 0;
 
 	public bool Liked
 	{

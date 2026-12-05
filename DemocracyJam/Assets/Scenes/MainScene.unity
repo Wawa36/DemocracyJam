@@ -4225,7 +4225,7 @@ MonoBehaviour:
   - {fileID: 681395857}
   - {fileID: 196627053}
   - {fileID: 1868263517}
-  m_likes: {fileID: 0}
+  m_likes: {fileID: 2056012039}
   m_gameManager: {fileID: 28631609}
   m_currentPost: {fileID: 0}
   m_grey: {r: 0, g: 0, b: 0, a: 0}

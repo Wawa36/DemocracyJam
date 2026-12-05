@@ -3,60 +3,107 @@ using UnityEngine;
 
 public class Algorithm
 {
+	Dictionary<PostTag, int> phase = new Dictionary<PostTag, int>()
+	{
+		{ PostTag.Her, 0 },
+		{ PostTag.His, 0 },
+		{ PostTag.Neutral, 0 }
+	};
 	AlgorithmData m_data;
-	Dictionary<PostTag, float> scores = new Dictionary<PostTag, float>();
-	Dictionary<PostTag, int> numberOfPostsShown = new Dictionary<PostTag, int>();
-	Dictionary<PostTag, int> numberOfLikes = new Dictionary<PostTag, int>();
+	Dictionary<PostTag, float> scores = new Dictionary<PostTag, float>()
+	{
+		{ PostTag.Her, 1 },
+		{ PostTag.His, 1 },
+		{ PostTag.Neutral, 0 }
+	};
+
+	Dictionary<PostTag, int> numberOfPostsShown = new Dictionary<PostTag, int>()
+	{
+		{ PostTag.Her, 0 },
+		{ PostTag.His, 0 },
+		{ PostTag.Neutral, 0 }
+	};
+
+	Dictionary<PostTag, int> numberOfLikes = new Dictionary<PostTag, int>()
+		{
+	{ PostTag.Her, 0 },
+	{ PostTag.His, 0 },
+	{ PostTag.Neutral, 0 }
+};
 	public Algorithm(AlgorithmData data)
 	{
 		m_data = data;
-		scores.Add(PostTag.Her, 1);
-		scores.Add(PostTag.His, 1);
-		scores.Add(PostTag.Neutral, 0);
-        numberOfPostsShown.Add(PostTag.Her, 0);
-        numberOfPostsShown.Add(PostTag.His, 0);
-        numberOfPostsShown.Add(PostTag.Neutral, 0);
-        numberOfLikes.Add(PostTag.Her, 0);
-        numberOfLikes.Add(PostTag.His, 0);
-        numberOfLikes.Add(PostTag.Neutral, 0);
-    }
+	}
 
 	int likeValue = 5;
 
 	public void Like(Post post)
-	{	
+	{
 		scores[post.tag] += likeValue;
-        numberOfLikes[post.tag] += 1;
+		numberOfLikes[post.tag] += 1;
 	}
 
 	public void Unlike(Post post)
 	{
 		scores[post.tag] -= likeValue;
-        numberOfLikes[post.tag] -= 1;
-    }
+		numberOfLikes[post.tag] -= 1;
+	}
+
+	void CheckForPhaseUpgrades(List<Post> availablePosts)
+	{
+		Dictionary<PostTag, int> remaining = new Dictionary<PostTag, int>()
+		{
+			{ PostTag.Her, 0 },
+			{ PostTag.His, 0 },
+			{ PostTag.Neutral, 0 }
+		};
+		foreach (var post in availablePosts)
+		{
+			if (CheckPhase(post.tag, post.m_allowedAfterPhase))
+			{
+				remaining[post.tag] += 1;
+			}
+		}
+
+		foreach (var tag in remaining.Keys)
+		{
+			if (remaining[tag] == 0)
+			{
+				phase[tag] += 1;
+			}
+		}
+	}
+
+	bool CheckPhase(PostTag tag, int allowedAfterPhase)
+	{
+		return phase[tag] >= allowedAfterPhase;
+	}
 
 	public Post NextPost(List<Post> availablePosts)
 	{
 		if (!m_data.m_usedFirstPost)
 		{
-            m_data.m_usedFirstPost = true;
-            return m_data.m_firstPost;
+			m_data.m_usedFirstPost = true;
+			return m_data.m_firstPost;
 		}
 
 		Dictionary<PostTag, List<Post>> posts = new Dictionary<PostTag, List<Post>>();
 		posts.Add(PostTag.Her, new List<Post>());
 		posts.Add(PostTag.His, new List<Post>());
 
+		CheckForPhaseUpgrades(availablePosts);
+
 		foreach (Post post in availablePosts)
 		{
-			if (post.tag == PostTag.Neutral)
+			if (post.tag == PostTag.Neutral && CheckPhase(PostTag.Neutral, post.m_allowedAfterPhase))
 			{
 				posts[PostTag.Her].Add(post);
 				posts[PostTag.His].Add(post);
 				continue;
 			}
 
-			posts[post.tag].Add(post);
+			if (CheckPhase(post.tag, post.m_allowedAfterPhase))
+				posts[post.tag].Add(post);
 		}
 
 		//chances
@@ -73,21 +120,21 @@ public class Algorithm
 			Debug.Log("choose her");
 			if (posts[PostTag.Her].Count != 0)
 			{
-                numberOfPostsShown[PostTag.Her] += 1;
-                return posts[PostTag.Her][Random.Range(0, (posts[PostTag.Her].Count - 1))];
+				numberOfPostsShown[PostTag.Her] += 1;
+				return posts[PostTag.Her][Random.Range(0, (posts[PostTag.Her].Count - 1))];
 			}
-			else if(!m_data.m_usedEnd)
+			else if (!m_data.m_usedEnd)
 			{
-                m_data.m_usedEnd = true;
-                m_data.endScreen.SetActive(true);
-                m_data.questionScreen.SetActive(true);
-                m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
-                return null;
-            }
+				m_data.m_usedEnd = true;
+				m_data.endScreen.SetActive(true);
+				m_data.questionScreen.SetActive(true);
+				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
+				return null;
+			}
 			else
 			{
 				Debug.Log("over");
-				return null; 
+				return null;
 			}
 		}
 		else
@@ -95,23 +142,23 @@ public class Algorithm
 			Debug.Log("choose his");
 			if (posts[PostTag.His].Count != 0)
 			{
-                numberOfPostsShown[PostTag.His] += 1;
-                return posts[PostTag.His][Random.Range(0, (posts[PostTag.His].Count - 1))];
+				numberOfPostsShown[PostTag.His] += 1;
+				return posts[PostTag.His][Random.Range(0, (posts[PostTag.His].Count - 1))];
 			}
-            else if (!m_data.m_usedEnd)
-            {
-                m_data.m_usedEnd = true;
-                m_data.endScreen.SetActive(true);
-                m_data.questionScreen.SetActive(true);
-                m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
-                return null;
-            }
-            else
-            {
-                Debug.Log("over");
-                return null;
-            }
-        }
+			else if (!m_data.m_usedEnd)
+			{
+				m_data.m_usedEnd = true;
+				m_data.endScreen.SetActive(true);
+				m_data.questionScreen.SetActive(true);
+				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
+				return null;
+			}
+			else
+			{
+				Debug.Log("over");
+				return null;
+			}
+		}
 	}
 }
 
