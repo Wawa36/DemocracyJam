@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df47f943d705644d8fd65a43d045368, type: 3}
   m_Name: HERPosttest
   m_EditorClassIdentifier: Assembly-CSharp::Post
+  m_images:
+  - {fileID: 2800000, guid: 474ce57d7c1704418af05d72d996ae5e, type: 3}
