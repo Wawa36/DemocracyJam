@@ -2,5 +2,91 @@ using UnityEngine;
 
 public class InputTracker
 {
-    
+	public enum DragDirection
+	{
+		None,
+		Left,
+		Right,
+		Up,
+		Down
+	}
+
+	bool IsDragging
+	{
+		get => m_isDragging;
+		set
+		{
+			if (m_isDragging == value)
+				return;
+
+			m_isDragging = value;
+			if (m_isDragging)
+			{
+				OnDragStarted();
+			}
+			else
+			{
+				OnDragEnded();
+			}
+		}
+	}
+	bool m_isDragging = false;
+	Vector3 m_dragStartPosition;
+
+	UI_Box m_box;
+
+	public InputTracker(UI_Box box)
+	{
+		m_box = box;
+	}
+
+	public void Update()
+	{
+		IsDragging = Input.GetMouseButton(0);
+	}
+
+	void OnDragStarted()
+	{
+		m_dragStartPosition = Input.mousePosition;
+	}
+
+	void OnDragEnded()
+	{
+		var dragEndPosition = Input.mousePosition;
+		var dragVector = dragEndPosition - m_dragStartPosition;
+
+		var dragDirection = GetDragDirection(dragVector);
+
+		switch (dragDirection)
+		{
+			case DragDirection.Right:
+				m_box.CarouselPrevious();
+				break;
+			case DragDirection.Left:
+				m_box.CarouselNext();
+				break;
+			case DragDirection.Down:
+				m_box.Previous();
+				break;
+			case DragDirection.Up:
+				m_box.Next();
+				break;
+			default:
+				break;
+		}
+	}
+
+	DragDirection GetDragDirection(Vector3 dragVector)
+	{
+		if (dragVector.magnitude < 50f)
+			return DragDirection.None;
+		if (Mathf.Abs(dragVector.x) > Mathf.Abs(dragVector.y))
+		{
+			return dragVector.x > 0 ? DragDirection.Right : DragDirection.Left;
+		}
+		else
+		{
+			return dragVector.y > 0 ? DragDirection.Up : DragDirection.Down;
+		}
+	}
 }

@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 	List<Post> m_remainingPosts = new List<Post>();
 	List<Post> m_previousPosts = new List<Post>();
 	public Algorithm m_algorithm;
+	public InputTracker m_inputTracker;
 
 	[SerializeField]
 	UI_Box m_box;
@@ -19,13 +20,31 @@ public class GameManager : MonoBehaviour
 	private void Start()
 	{
 		m_algorithm = new Algorithm(m_algoData);
+		m_inputTracker = new InputTracker(m_box);
 		m_remainingPosts = m_allPosts.ToList();
 		m_box.Initialize();
 	}
 
+	public void Update()
+	{
+		m_inputTracker.Update();
+	}
+
 	public Post NextPost()
 	{
+		if (!PostIsLastPost(m_box.m_currentPost))
+		{
+			int index = GetIndexOfPreviousPost(m_box.m_currentPost);
+			return m_previousPosts[index + 1];
+		}
+
 		var nextPost = m_algorithm.NextPost(m_remainingPosts);
+		if (nextPost == null)
+		{
+			Debug.Log("No more posts available.");
+			return null;
+		}
+
 		m_remainingPosts.Remove(nextPost);
 		m_previousPosts.Add(nextPost);
 		return nextPost;
@@ -35,7 +54,21 @@ public class GameManager : MonoBehaviour
 	{
 		int index = GetIndexOfPreviousPost(currentPost) - 1;
 
+		if (m_previousPosts.Count == 0 || index < 0)
+		{
+			Debug.Log("No previous posts available.");
+			return null;
+		}
+
 		return m_previousPosts[index];
+	}
+
+	bool PostIsLastPost(Post post)
+	{
+		if (m_previousPosts.Count == 0)
+			return true;
+
+		return m_previousPosts[m_previousPosts.Count - 1] == post;
 	}
 
 	int GetIndexOfPreviousPost(Post post)
