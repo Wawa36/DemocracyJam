@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   m_algoData:
     m_firstPost: {fileID: 11400000, guid: 538a2024d7ff1e0409adba4db67c7e58, type: 2}
-    m_lastPost: {fileID: 0}
+    m_lastPost: {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
   m_allPosts:
   - {fileID: 11400000, guid: 555c207ade87c6a47a84eb80dba27244, type: 2}
   - {fileID: 11400000, guid: 6060d2765039295439fd523ebd4f8c9d, type: 2}
@@ -254,6 +254,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dc6ba93c0a0a0dd49a688a1227aa061e, type: 2}
   - {fileID: 11400000, guid: 1f3eef205483cda418dacf2a74b766e0, type: 2}
   - {fileID: 11400000, guid: d53f2ae005ea25c49b830cc2021e4be6, type: 2}
+  - {fileID: 11400000, guid: d0e005e26b5a84d4a9fa4d8d0c7f1282, type: 2}
+  - {fileID: 11400000, guid: 1e86f04b1d6e47345bd53586d0b6589d, type: 2}
+  - {fileID: 11400000, guid: 4547fbd0941a12f46b0dc5f6991e350a, type: 2}
+  - {fileID: 11400000, guid: 97e5fdec0f586594f9e42cab85405129, type: 2}
+  - {fileID: 11400000, guid: 787ef134df689a84d91dfdccb7005047, type: 2}
+  - {fileID: 11400000, guid: ea24feb49be9850448db3349c68bc9bc, type: 2}
+  - {fileID: 11400000, guid: 160859905e27bb9408edcd34dfa3c55d, type: 2}
+  - {fileID: 11400000, guid: 2b29159ffcf8e214c8661911ba3d5547, type: 2}
+  - {fileID: 11400000, guid: ea71ca7bb16aa3c4e93d32e5a6a87939, type: 2}
+  - {fileID: 11400000, guid: 507efa9fce1e8db4c807edc26e58fa48, type: 2}
+  - {fileID: 11400000, guid: 3f45065ba6a81ca4fa36f915c5cd13af, type: 2}
+  - {fileID: 11400000, guid: 44c39bf257d56af4d8115591757bb3a8, type: 2}
   m_box: {fileID: 6072399202728006174}
 --- !u!1 &196627051
 GameObject:

@@ -66,7 +66,7 @@ public class Algorithm
 			Debug.Log("choose her");
 			if (posts[PostTag.Her].Count != 0)
 			{
-				return posts[PostTag.Her][0];
+				return posts[PostTag.Her][Random.Range(0, (posts[PostTag.Her].Count - 1))];
 			}
 			else
 			{
@@ -78,7 +78,7 @@ public class Algorithm
 			Debug.Log("choose his");
 			if (posts[PostTag.His].Count != 0)
 			{
-				return posts[PostTag.His][0];
+				return posts[PostTag.His][Random.Range(0, (posts[PostTag.His].Count - 1))];
 			}
 			else
 			{
