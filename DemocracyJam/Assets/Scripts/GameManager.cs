@@ -13,6 +13,15 @@ public class GameManager : MonoBehaviour
 	List<Post> m_previousPosts = new List<Post>();
 	public Algorithm m_algorithm;
 	public InputTracker m_inputTracker;
+	public Post CurrentPost
+	{
+		get => m_currentPost;
+		set
+		{
+			m_currentPost = value;
+		}
+	}
+	Post m_currentPost;
 
 	[SerializeField]
 	UI_Box m_box;
