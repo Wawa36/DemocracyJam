@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7df47f943d705644d8fd65a43d045368, type: 3}
+  m_Name: HE_SpeaksOut
+  m_EditorClassIdentifier: Assembly-CSharp::Post
+  m_images:
+  - {fileID: 2800000, guid: bd61f2920199d8c43a1b0eb3a01360ed, type: 3}
+  - {fileID: 2800000, guid: 8576726796984c44790d2337ea2a84cc, type: 3}
+  - {fileID: 2800000, guid: 336e01116dd18ec4a9826b4db833859d, type: 3}
+  - {fileID: 2800000, guid: b981bc1a97bbe1944a2d71c2f33ca20b, type: 3}
+  tag: 0

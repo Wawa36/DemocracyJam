@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7df47f943d705644d8fd65a43d045368, type: 3}
+  m_Name: HER_BodyLanguageExpert
+  m_EditorClassIdentifier: Assembly-CSharp::Post
+  m_images:
+  - {fileID: 2800000, guid: 57c133d80df0ff0479b41c8ed93dcfa3, type: 3}
+  - {fileID: 2800000, guid: 717f859f13cd66e41a4176b7cfba26f2, type: 3}
+  - {fileID: 2800000, guid: d77dd68ace368104ab082bd7e2838716, type: 3}
+  - {fileID: 2800000, guid: 4ce86ef256783804b88dc7300b0ba0a8, type: 3}
+  tag: 1
