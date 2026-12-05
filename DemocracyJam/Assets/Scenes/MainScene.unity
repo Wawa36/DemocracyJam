@@ -237,12 +237,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   m_algoData:
-    m_firstPost: {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
+    m_firstPost: {fileID: 11400000, guid: 538a2024d7ff1e0409adba4db67c7e58, type: 2}
   m_allPosts:
-  - {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
-  - {fileID: 11400000, guid: 4ad6bb3dc2b1be44dae64519880ed3d5, type: 2}
-  - {fileID: 11400000, guid: b10b57396a5d8ff4d9af07187b55dc7b, type: 2}
-  - {fileID: 11400000, guid: aa37ab6eeec8cfe478ae7590cdc30bc0, type: 2}
+  - {fileID: 11400000, guid: 555c207ade87c6a47a84eb80dba27244, type: 2}
+  - {fileID: 11400000, guid: 6060d2765039295439fd523ebd4f8c9d, type: 2}
+  - {fileID: 11400000, guid: 646f82748b3a676459345d77ba6e7739, type: 2}
+  - {fileID: 11400000, guid: a43fa405a29f4564fb6db1b86d6cc0b5, type: 2}
+  - {fileID: 11400000, guid: 1d128c5f441b073498608a31569443d9, type: 2}
+  - {fileID: 11400000, guid: c1cf6119ba3c72b46aa59303869d2821, type: 2}
+  - {fileID: 11400000, guid: 0a1c3c2db6ff343419ed0a4477b8f611, type: 2}
+  - {fileID: 11400000, guid: 93e7add2f05b8ba49a188ef1cc60d9f9, type: 2}
+  - {fileID: 11400000, guid: 2638fd889f9aa1046929c4882f8e0eb1, type: 2}
+  - {fileID: 11400000, guid: 16d6b257519d7dd489968d5306c3434c, type: 2}
+  - {fileID: 11400000, guid: a28b6a7aedc95a9479c2be181b2ece81, type: 2}
+  - {fileID: 11400000, guid: 5be870583470a2e49a8e40e141442444, type: 2}
+  - {fileID: 11400000, guid: dc6ba93c0a0a0dd49a688a1227aa061e, type: 2}
+  - {fileID: 11400000, guid: 1f3eef205483cda418dacf2a74b766e0, type: 2}
+  - {fileID: 11400000, guid: d53f2ae005ea25c49b830cc2021e4be6, type: 2}
   m_box: {fileID: 6072399202728006174}
 --- !u!1 &196627051
 GameObject:
@@ -1534,6 +1545,7 @@ MonoBehaviour:
   - {fileID: 196627053}
   - {fileID: 1868263517}
   m_gameManager: {fileID: 28631609}
+  m_currentPost: {fileID: 0}
 --- !u!224 &6072399202728006175 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1593661360127243292, guid: bdd7e6fb5472bcc4e9e4cae9397b4748, type: 3}
