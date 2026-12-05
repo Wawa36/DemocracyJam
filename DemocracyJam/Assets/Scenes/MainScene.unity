@@ -239,9 +239,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7fc100fcb3137684083671506581e911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  m_algoData:
+    m_firstPost: {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
+    m_usedFirstPost: 1
   m_allPosts:
   - {fileID: 11400000, guid: a77ff25814d0e564f83d36aa18f65aca, type: 2}
   - {fileID: 11400000, guid: 4ad6bb3dc2b1be44dae64519880ed3d5, type: 2}
+  m_box: {fileID: 6072399202728006174}
 --- !u!1 &196627051
 GameObject:
   m_ObjectHideFlags: 0

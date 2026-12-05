@@ -5,15 +5,22 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
 	[SerializeField]
+	AlgorithmData m_algoData;
+
+	[SerializeField]
 	Post[] m_allPosts;
 	List<Post> m_remainingPosts = new List<Post>();
 	List<Post> m_previousPosts = new List<Post>();
 	public Algorithm m_algorithm;
 
+	[SerializeField]
+	UI_Box m_box;
+
 	private void Start()
 	{
-		m_algorithm = new Algorithm();
+		m_algorithm = new Algorithm(m_algoData);
 		m_remainingPosts = m_allPosts.ToList();
+		m_box.Initialize();
 	}
 
 	public Post NextPost()

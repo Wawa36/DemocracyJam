@@ -31,6 +31,11 @@ public class UI_Box : MonoBehaviour
 	}
 	int m_carouselIndex = 0;
 
+	public void Initialize()
+	{
+		Next();
+	}
+
 	private void ResetTemplate()
 	{
 		UpdateLiked(m_currentPost.Liked);
