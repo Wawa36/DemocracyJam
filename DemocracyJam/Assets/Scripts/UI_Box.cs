@@ -99,6 +99,12 @@ public class UI_Box : MonoBehaviour
 
 	void SetToPost(Post post)
 	{
+		if (post == null)
+		{
+			Debug.LogError("No more posts available.");
+			return;
+		}
+
 		m_currentPost = post;
 		ResetTemplate();
 	}
@@ -107,7 +113,10 @@ public class UI_Box : MonoBehaviour
 	{
 		if (m_currentPost.m_images.Length == 1)
 		{
-			m_carousel[0].gameObject.SetActive(false);
+			for (int i = 0; i < m_carousel.Length; i++)
+			{
+				m_carousel[i].gameObject.SetActive(false);
+			}
 			return;
 		}
 
