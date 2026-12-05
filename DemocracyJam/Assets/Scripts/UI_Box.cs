@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,9 @@ public class UI_Box : MonoBehaviour
 
 	[SerializeField]
 	Image[] m_carousel;
+
+	[SerializeField]
+	TMP_Text m_likes;
 
 	[SerializeField]
 	GameManager m_gameManager;
@@ -45,6 +49,7 @@ public class UI_Box : MonoBehaviour
 
 	private void ResetTemplate()
 	{
+		m_likes.text = m_currentPost.m_likes;
 		UpdateLiked(m_currentPost.Liked);
 
 		SetCarouselDots();

@@ -1,7 +1,6 @@
 using UnityEngine;
 
 public enum PostTag { His, Her, Neutral };
-public enum Event { None, Podcast, HerStatement };
 
 [CreateAssetMenu(fileName = "Post", menuName = "Scriptable Objects/Post")]
 public class Post : ScriptableObject
@@ -13,13 +12,10 @@ public class Post : ScriptableObject
 	public PostTag tag;
 
 	[SerializeField]
-	public int m_likes;
+	public string m_likes;
 
 	[SerializeField]
-	public Event m_triggersEvent;
-
-	[SerializeField]
-	public Event m_happensAfterEvent;
+	int m_allowedAfterPhase = 0;
 
 	public bool Liked
 	{

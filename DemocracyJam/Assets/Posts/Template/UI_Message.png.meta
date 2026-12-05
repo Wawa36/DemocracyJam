@@ -5,6 +5,15 @@ TextureImporter:
   - first:
       213: -6008881025004302002
     second: UI_Message_0
+  - first:
+      213: 7897407394593938821
+    second: UI_Message_1
+  - first:
+      213: -4485658648599238679
+    second: UI_Message_2
+  - first:
+      213: 197017314299197095
+    second: UI_Message_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -118,10 +127,10 @@ TextureImporter:
       name: UI_Message_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 214
-        height: 53
+        x: 17
+        y: 142
+        width: 220
+        height: 100
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,6 +141,72 @@ TextureImporter:
       bones: []
       spriteID: e41980f4b8a2c9ca0800000000000000
       internalID: -6008881025004302002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Message_1
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 24
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d9051ee2a399d60800000000000000
+      internalID: 7897407394593938821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Message_2
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 22
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e76592a93dbfb1c0800000000000000
+      internalID: -4485658648599238679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Message_3
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 24
+        width: 36
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a6b7691432fbb200800000000000000
+      internalID: 197017314299197095
       vertices: []
       indices: 
       edges: []
@@ -151,6 +226,9 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       UI_Message_0: -6008881025004302002
+      UI_Message_1: 7897407394593938821
+      UI_Message_2: -4485658648599238679
+      UI_Message_3: 197017314299197095
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
