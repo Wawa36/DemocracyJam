@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,6 +101,7 @@ public class UI_Box : MonoBehaviour
 		if (m_currentPost.Liked)
 		{
 			m_gameManager.m_algorithm.Like(m_currentPost);
+			StartCoroutine(LikeEffect());
 		}
 		else
 		{
@@ -164,5 +166,23 @@ public class UI_Box : MonoBehaviour
 		var anchoredPosition = rectTransform.anchoredPosition;
 		anchoredPosition.y = 0;
 		rectTransform.anchoredPosition = anchoredPosition;
+	}
+
+	IEnumerator LikeEffect()
+	{
+		m_liked.transform.localScale = Vector3.zero;
+		m_liked.gameObject.SetActive(true);
+		float duration = 0.25f;
+		float elapsedTime = 0f;
+		while (elapsedTime < duration)
+		{
+			elapsedTime += Time.deltaTime;
+			float t = Mathf.Clamp01(elapsedTime / duration);
+			float sineValue = Mathf.Lerp(0, Mathf.PI, t);
+			Debug.Log($"Sine Value: {Mathf.Sin(sineValue)}");
+			m_liked.transform.localScale = Vector3.one * (1 + Mathf.Sin(sineValue));
+			yield return null;
+		}
+		m_liked.transform.localScale = Vector3.one;
 	}
 }
