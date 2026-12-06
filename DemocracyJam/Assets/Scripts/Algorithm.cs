@@ -66,6 +66,7 @@ public class Algorithm
 			{ PostTag.His, 0 },
 			{ PostTag.Neutral, 0 }
 		};
+
 		foreach (var post in availablePosts)
 		{
 			if (CheckPhase(post.tag, post.m_allowedAfterPhase))
