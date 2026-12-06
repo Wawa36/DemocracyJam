@@ -10,16 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7df47f943d705644d8fd65a43d045368, type: 3}
-  m_Name: HE_beachfactcheck
+  m_Name: HE_BeahcChill
   m_EditorClassIdentifier: Assembly-CSharp::Post
   m_images:
-  - {fileID: 2800000, guid: c4977dcf129d0e1468fee1839ba98730, type: 3}
+  - {fileID: 2800000, guid: b536690694d58694c9aae3dd21892ec4, type: 3}
   tag: 0
-<<<<<<< HEAD
-  m_likes: 0
-  m_allowedAfterPhase: 0
-=======
-  m_likes: 88k
-  m_allowedAfterPhase: 1
+  m_likes: 101k
+  m_allowedAfterPhase: 2
   m_showLikes: 1
->>>>>>> 922788c5aaacf040aad5920b5683f9dccb948d37
