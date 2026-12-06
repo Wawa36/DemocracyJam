@@ -28,6 +28,11 @@ public class GameManager : MonoBehaviour
 
 	private void Start()
 	{
+		foreach (var post in m_allPosts)
+		{
+			post.Clear();
+		}
+
 		m_algoData.m_gameManager = this;
 		m_algorithm = new Algorithm(m_algoData);
 		m_inputTracker = new InputTracker(m_box);
