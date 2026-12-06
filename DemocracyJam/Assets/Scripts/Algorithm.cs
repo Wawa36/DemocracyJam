@@ -3,7 +3,9 @@ using UnityEngine;
 
 public class Algorithm
 {
-	Dictionary<PostTag, int> phase = new Dictionary<PostTag, int>()
+    public PLaySOunds sounds;
+
+    Dictionary<PostTag, int> phase = new Dictionary<PostTag, int>()
 	{
 		{ PostTag.Her, 0 },
 		{ PostTag.His, 0 },
@@ -138,7 +140,8 @@ public class Algorithm
 				m_data.m_usedEnd = true;
 				m_data.endScreen.SetActive(true);
 				m_data.questionScreen.SetActive(true);
-				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
+				sounds.newMessage.Play();
+                m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
 				return null;
 			}
 			else
@@ -160,7 +163,8 @@ public class Algorithm
 				m_data.m_usedEnd = true;
 				m_data.endScreen.SetActive(true);
 				m_data.questionScreen.SetActive(true);
-				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
+                sounds.newMessage.Play();
+                m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
 				return null;
 			}
 			else

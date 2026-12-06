@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
 
 	[SerializeField]
 	PLaySOunds sounds;
+	bool didfirstNextPost;
 
     private void Start()
 	{
@@ -41,7 +42,7 @@ public class GameManager : MonoBehaviour
 		m_inputTracker = new InputTracker(m_box);
 		m_remainingPosts = m_allPosts.ToList();
 		m_box.Initialize();
-		m_inputTracker.sounds = sounds;
+		m_algorithm.sounds = sounds;
 
     }
 
@@ -59,8 +60,16 @@ public class GameManager : MonoBehaviour
 	{
 		UpdateScoreFromWatchTime();
 
-        sounds.swipeSound.Stop();
-        sounds.swipeSound.Play();
+		if(!didfirstNextPost)
+		{
+			didfirstNextPost = true;
+		}
+		else
+		{
+            sounds.swipeSound.Stop();
+            sounds.swipeSound.Play();
+        }
+			
 
         if (!PostIsLastPost(m_box.m_currentPost))
 		{
