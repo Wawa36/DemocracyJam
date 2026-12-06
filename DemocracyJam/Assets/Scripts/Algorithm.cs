@@ -31,7 +31,7 @@ public class Algorithm
 		{ PostTag.Neutral, 0 }
 	};
 
-    Dictionary<PostTag, float> totalWatchTime = new Dictionary<PostTag, float>()
+    public Dictionary<PostTag, float> totalWatchTime = new Dictionary<PostTag, float>()
     {
         { PostTag.Her, 0 },
         { PostTag.His, 0 },
