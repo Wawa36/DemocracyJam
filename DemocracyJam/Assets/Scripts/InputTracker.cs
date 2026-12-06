@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class InputTracker
 {
-	public enum DragDirection
+    public PLaySOunds sounds;
+
+    public enum DragDirection
 	{
 		None,
 		Left,
@@ -64,7 +66,8 @@ public class InputTracker
 	void OnDragStarted()
 	{
 		m_dragStartPosition = Input.mousePosition;
-	}
+  
+    }
 
 	void OnDragging()
 	{
@@ -77,7 +80,9 @@ public class InputTracker
 
 	void OnDragEnded()
 	{
-		var dragEndPosition = Input.mousePosition;
+     
+
+        var dragEndPosition = Input.mousePosition;
 		var dragVector = dragEndPosition - m_dragStartPosition;
 
 		var dragDirection = GetDragDirection(dragVector);

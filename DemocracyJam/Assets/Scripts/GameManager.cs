@@ -26,7 +26,10 @@ public class GameManager : MonoBehaviour
 	[SerializeField]
 	UI_Box m_box;
 
-	private void Start()
+	[SerializeField]
+	PLaySOunds sounds;
+
+    private void Start()
 	{
 		foreach (var post in m_allPosts)
 		{
@@ -38,7 +41,9 @@ public class GameManager : MonoBehaviour
 		m_inputTracker = new InputTracker(m_box);
 		m_remainingPosts = m_allPosts.ToList();
 		m_box.Initialize();
-	}
+		m_inputTracker.sounds = sounds;
+
+    }
 
 	public void Update()
 	{
@@ -54,7 +59,10 @@ public class GameManager : MonoBehaviour
 	{
 		UpdateScoreFromWatchTime();
 
-		if (!PostIsLastPost(m_box.m_currentPost))
+        sounds.swipeSound.Stop();
+        sounds.swipeSound.Play();
+
+        if (!PostIsLastPost(m_box.m_currentPost))
 		{
 			int index = GetIndexOfPreviousPost(m_box.m_currentPost);
 			return m_previousPosts[index + 1];
@@ -76,7 +84,10 @@ public class GameManager : MonoBehaviour
 	{
 		UpdateScoreFromWatchTime();
 
-		int index = GetIndexOfPreviousPost(currentPost) - 1;
+        sounds.swipeSound.Stop();
+        sounds.swipeSound.Play();
+
+        int index = GetIndexOfPreviousPost(currentPost) - 1;
 
 		if (m_previousPosts.Count == 0 || index < 0)
 		{
