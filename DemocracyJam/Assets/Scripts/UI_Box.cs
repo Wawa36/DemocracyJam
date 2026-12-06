@@ -49,6 +49,7 @@ public class UI_Box : MonoBehaviour
 
 	private void ResetTemplate()
 	{
+		m_liked.transform.parent.gameObject.SetActive(m_currentPost.m_showLikes);
 		m_likes.text = m_currentPost.m_likes;
 		UpdateLiked(m_currentPost.Liked);
 
