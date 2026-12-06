@@ -81,6 +81,8 @@ public class InputTracker
 
 	void OnDragEnded()
 	{
+
+
 		var dragEndPosition = Input.mousePosition;
 		var dragVector = dragEndPosition - m_dragStartPosition;
 
