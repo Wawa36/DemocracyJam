@@ -353,6 +353,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cdcaff9205a659743a295134fda0128d, type: 2}
   - {fileID: 11400000, guid: 9771e47340743fc4a866066bffb4f837, type: 2}
   - {fileID: 11400000, guid: 9673728f85507514b9621b71cf121f9b, type: 2}
+  - {fileID: 11400000, guid: 2630465ea90059d41ab8ab64a6dab86c, type: 2}
+  - {fileID: 11400000, guid: 00fc395ab4bccf449826a0c150736dfe, type: 2}
   m_previousPosts: []
   m_box: {fileID: 6072399202728006174}
 --- !u!1 &40555443
