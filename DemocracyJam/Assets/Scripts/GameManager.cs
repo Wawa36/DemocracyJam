@@ -106,6 +106,8 @@ public class GameManager : MonoBehaviour
 	{
 		if (m_box.m_currentPost != null)
 		{
+			Debug.Log(m_box.m_currentPost.m_watchTime + " this post was wathced");
+
 			if (m_box.m_currentPost.m_watchTime < 3)
 			{
 				//do nothing
@@ -113,16 +115,19 @@ public class GameManager : MonoBehaviour
 			else if (m_box.m_currentPost.m_watchTime > 3 && m_box.m_currentPost.m_watchTime < 6)
 			{
 				m_algorithm.scores[m_box.m_currentPost.tag] += 1;
-				Debug.Log("watchtime adding " + 2);
+				Debug.Log("watchtime adding " + 1);
 			}
 			else if (m_box.m_currentPost.m_watchTime > 6)
 			{
 				m_algorithm.scores[m_box.m_currentPost.tag] += 3;
-				Debug.Log("watchtime adding " + 5);
+				Debug.Log("watchtime adding " + 3);
 			}
 
 			m_algorithm.totalWatchTime[m_box.m_currentPost.tag] += m_box.m_currentPost.m_watchTime;
-			m_box.m_currentPost.m_watchTime = 0;
+
+            Debug.Log(m_algorithm.totalWatchTime[m_box.m_currentPost.tag] + "total time for him/her");
+
+            m_box.m_currentPost.m_watchTime = 0;
 		}
 	}
 }
