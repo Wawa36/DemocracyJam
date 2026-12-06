@@ -22,8 +22,8 @@ public class EndScreenFill : MonoBehaviour
 
 	public void FillScreen(List<Post> history, Dictionary<PostTag, float> times)
 	{
-		m_hisTimes.text = times[PostTag.Her].ToString("F2") + "s";
-		m_herTimes.text = times[PostTag.His].ToString("F2") + "s";
+		m_hisTimes.text = times[PostTag.His].ToString("F2") + "s";
+		m_herTimes.text = times[PostTag.Her].ToString("F2") + "s";
 
 		int j = 0;
 		for (int i = 0; j < 10 && i < history.Count; i++)
