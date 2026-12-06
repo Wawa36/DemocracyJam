@@ -28,4 +28,7 @@ public class Post : ScriptableObject
 
 	[System.NonSerialized]
 	bool m_liked = false;
+
+    [System.NonSerialized]
+    public float m_watchTime = 0;
 }

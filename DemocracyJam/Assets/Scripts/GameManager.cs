@@ -37,10 +37,17 @@ public class GameManager : MonoBehaviour
 	public void Update()
 	{
 		m_inputTracker.Update();
+
+		if (m_box.m_currentPost != null)
+		{
+			m_box.m_currentPost.m_watchTime += Time.deltaTime; 
+        }
 	}
 
 	public Post NextPost()
 	{
+		UpdateScoreFromWatchTime();
+
 		if (!PostIsLastPost(m_box.m_currentPost))
 		{
 			int index = GetIndexOfPreviousPost(m_box.m_currentPost);
@@ -61,7 +68,9 @@ public class GameManager : MonoBehaviour
 
 	public Post PreviousPost(Post currentPost)
 	{
-		int index = GetIndexOfPreviousPost(currentPost) - 1;
+        UpdateScoreFromWatchTime();
+
+        int index = GetIndexOfPreviousPost(currentPost) - 1;
 
 		if (m_previousPosts.Count == 0 || index < 0)
 		{
@@ -91,4 +100,28 @@ public class GameManager : MonoBehaviour
 		}
 		return -1;
 	}
+
+	void UpdateScoreFromWatchTime()
+	{
+		if(m_box.m_currentPost != null)
+		{
+            if (m_box.m_currentPost.m_watchTime < 3)
+            {
+                //do nothing
+            }
+            else if (m_box.m_currentPost.m_watchTime > 3 && m_box.m_currentPost.m_watchTime < 6)
+            {
+                m_algorithm.scores[m_box.m_currentPost.tag] += 1;
+				Debug.Log("watchtime adding "+2);
+            }
+            else if (m_box.m_currentPost.m_watchTime > 6)
+            {
+                m_algorithm.scores[m_box.m_currentPost.tag] += 3;
+                Debug.Log("watchtime adding " + 5);
+            }
+
+			m_algorithm.totalWatchTime[m_box.m_currentPost.tag] += m_box.m_currentPost.m_watchTime;
+            m_box.m_currentPost.m_watchTime = 0;
+        }
+    }
 }
