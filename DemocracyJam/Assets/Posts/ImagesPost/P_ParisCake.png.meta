@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c52dd93be59ed154ea0e9900e51cb27a
+guid: 203ec933a7fe2e543a5c590445b43ad1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4482521486324319769
-    second: P_ExpensiveCake_0
+      213: 2659541884470345304
+    second: P_ParisCake_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: P_ExpensiveCake_0
+      name: P_ParisCake_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 257
-        height: 392
+        width: 514
+        height: 784
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 916ca6ada8d153e30800000000000000
-      internalID: 4482521486324319769
+      spriteID: 85eb029c04798e420800000000000000
+      internalID: 2659541884470345304
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      P_ExpensiveCake_0: 4482521486324319769
+      P_ParisCake_0: 2659541884470345304
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
