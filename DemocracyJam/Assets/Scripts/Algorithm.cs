@@ -10,7 +10,7 @@ public class Algorithm
 		{ PostTag.Neutral, 0 }
 	};
 	AlgorithmData m_data;
-	Dictionary<PostTag, float> scores = new Dictionary<PostTag, float>()
+	public Dictionary<PostTag, float> scores = new Dictionary<PostTag, float>()
 	{
 		{ PostTag.Her, 1 },
 		{ PostTag.His, 1 },
@@ -25,17 +25,26 @@ public class Algorithm
 	};
 
 	Dictionary<PostTag, int> numberOfLikes = new Dictionary<PostTag, int>()
-		{
-	{ PostTag.Her, 0 },
-	{ PostTag.His, 0 },
-	{ PostTag.Neutral, 0 }
-};
-	public Algorithm(AlgorithmData data)
+	{
+		{ PostTag.Her, 0 },
+		{ PostTag.His, 0 },
+		{ PostTag.Neutral, 0 }
+	};
+
+    Dictionary<PostTag, float> totalWatchTime = new Dictionary<PostTag, float>()
+    {
+        { PostTag.Her, 0 },
+        { PostTag.His, 0 },
+        { PostTag.Neutral, 0 }
+    };
+
+
+    public Algorithm(AlgorithmData data)
 	{
 		m_data = data;
 	}
 
-	int likeValue = 5;
+	int likeValue = 3;
 
 	public void Like(Post post)
 	{
@@ -170,7 +179,8 @@ public class AlgorithmData
 
 	[System.NonSerialized]
 	public bool m_usedFirstPost = false;
-	public bool m_usedEnd = false;
+	[System.NonSerialized]
+    public bool m_usedEnd = false;
 
 	public GameObject questionScreen;
 	public GameObject endScreen;
