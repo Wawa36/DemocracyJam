@@ -22,22 +22,22 @@ public class EndScreenFill : MonoBehaviour
 
 	public void FillScreen(List<Post> history, Dictionary<PostTag, float> times)
 	{
-		m_hisTimes.text = times[PostTag.Her] + "s";
-		m_herTimes.text = times[PostTag.His] + "s";
+		m_hisTimes.text = times[PostTag.Her].ToString("F2") + "s";
+		m_herTimes.text = times[PostTag.His].ToString("F2") + "s";
 
 		int j = 0;
 		for (int i = 0; j < 10 && i < history.Count; i++)
 		{
 			if (history[i].tag == PostTag.Her)
 			{
-				m_herArray[i].color = m_pink;
-				m_herArray[i].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
+				m_herArray[j].color = m_pink;
+				m_herArray[j].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
 				j++;
 			}
 			else if (history[i].tag == PostTag.His)
 			{
-				m_hisArray[i].color = m_pink;
-				m_hisArray[i].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
+				m_hisArray[j].color = m_pink;
+				m_hisArray[j].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
 				j++;
 			}
 		}

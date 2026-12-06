@@ -31,15 +31,15 @@ public class Algorithm
 		{ PostTag.Neutral, 0 }
 	};
 
-    public Dictionary<PostTag, float> totalWatchTime = new Dictionary<PostTag, float>()
-    {
-        { PostTag.Her, 0 },
-        { PostTag.His, 0 },
-        { PostTag.Neutral, 0 }
-    };
+	public Dictionary<PostTag, float> totalWatchTime = new Dictionary<PostTag, float>()
+	{
+		{ PostTag.Her, 0 },
+		{ PostTag.His, 0 },
+		{ PostTag.Neutral, 0 }
+	};
 
 
-    public Algorithm(AlgorithmData data)
+	public Algorithm(AlgorithmData data)
 	{
 		m_data = data;
 	}
@@ -137,7 +137,7 @@ public class Algorithm
 				m_data.m_usedEnd = true;
 				m_data.endScreen.SetActive(true);
 				m_data.questionScreen.SetActive(true);
-				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
+				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
 				return null;
 			}
 			else
@@ -159,7 +159,7 @@ public class Algorithm
 				m_data.m_usedEnd = true;
 				m_data.endScreen.SetActive(true);
 				m_data.questionScreen.SetActive(true);
-				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(numberOfPostsShown, numberOfLikes);
+				m_data.endScreen.GetComponent<EndScreenFill>().FillScreen(m_data.m_gameManager.m_previousPosts, totalWatchTime);
 				return null;
 			}
 			else
@@ -175,12 +175,14 @@ public class Algorithm
 public class AlgorithmData
 {
 	[SerializeField]
+	public GameManager m_gameManager;
+	[SerializeField]
 	public Post m_firstPost;
 
 	[System.NonSerialized]
 	public bool m_usedFirstPost = false;
 	[System.NonSerialized]
-    public bool m_usedEnd = false;
+	public bool m_usedEnd = false;
 
 	public GameObject questionScreen;
 	public GameObject endScreen;
