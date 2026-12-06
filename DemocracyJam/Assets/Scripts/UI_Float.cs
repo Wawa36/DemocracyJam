@@ -3,10 +3,16 @@ using UnityEngine;
 
 public class UI_Float : MonoBehaviour
 {
-
-	private void Start()
+	bool floating = false;
+	private void OnEnable()
 	{
+		floating = true;
 		StartCoroutine(FloatRandomly());
+	}
+
+	private void OnDisable()
+	{
+		floating = false;
 	}
 
 	IEnumerator FloatRandomly()
@@ -14,10 +20,10 @@ public class UI_Float : MonoBehaviour
 		RectTransform rectTransform = GetComponent<RectTransform>();
 		var startPosition = rectTransform.anchoredPosition;
 
-		while (true)
+		while (floating)
 		{
-			var variance = 0.01f * Mathf.Sin(Time.time * 0.001f);
-			rectTransform.anchoredPosition = startPosition + Vector2.up * variance;
+			var variance = 3 * Mathf.Sin(Time.time * 4.5f);
+			rectTransform.anchoredPosition = startPosition + (Vector2.up * variance);
 			yield return null;
 		}
 	}
