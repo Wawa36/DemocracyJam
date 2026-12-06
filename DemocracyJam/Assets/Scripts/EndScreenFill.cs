@@ -1,39 +1,45 @@
-using UnityEngine;
-using TMPro;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class EndScreenFill : MonoBehaviour
 {
-    [SerializeField]
-    TMP_Text numberOfPostsInHerFavor;
+	[SerializeField]
+	Image[] m_hisArray;
 
-    [SerializeField]
-    TMP_Text numberOfPostsInHisFavor;
+	[SerializeField]
+	Image[] m_herArray;
 
-    [SerializeField]
-    TMP_Text numberOfHerPosts;
+	[SerializeField]
+	TMP_Text m_hisTimes;
 
-    [SerializeField]
-    TMP_Text numberOfHisPosts;
+	[SerializeField]
+	TMP_Text m_herTimes;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Setup()
-    {
+	[SerializeField]
+	Color m_pink;
 
-    }
+	public void FillScreen(List<Post> history, Dictionary<PostTag, float> times)
+	{
+		m_hisTimes.text = times[PostTag.Her].ToString("F2") + "s";
+		m_herTimes.text = times[PostTag.His].ToString("F2") + "s";
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
-
-    public void FillScreen(Dictionary<PostTag, int> numberOfPostsShown, Dictionary<PostTag, int> numberOfLikes)
-    {
-        numberOfPostsInHerFavor.text = numberOfPostsShown[PostTag.Her] + " posts in her favor";
-        numberOfPostsInHisFavor.text = numberOfPostsShown[PostTag.His] + " posts in his favor";
-        numberOfHerPosts.text = numberOfLikes[PostTag.Her] + " of her posts";
-        numberOfHisPosts.text = numberOfLikes[PostTag.His] + " of his posts";
-    }
-
+		int j = 0;
+		for (int i = 0; j < 10 && i < history.Count; i++)
+		{
+			if (history[i].tag == PostTag.Her)
+			{
+				m_herArray[j].color = m_pink;
+				m_herArray[j].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
+				j++;
+			}
+			else if (history[i].tag == PostTag.His)
+			{
+				m_hisArray[j].color = m_pink;
+				m_hisArray[j].transform.GetChild(0).gameObject.SetActive(history[i].Liked);
+				j++;
+			}
+		}
+	}
 }

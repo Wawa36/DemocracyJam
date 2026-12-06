@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 	[SerializeField]
 	Post[] m_allPosts;
 	List<Post> m_remainingPosts = new List<Post>();
-	List<Post> m_previousPosts = new List<Post>();
+	public List<Post> m_previousPosts = new List<Post>();
 	public Algorithm m_algorithm;
 	public InputTracker m_inputTracker;
 	public Post CurrentPost
@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
 
 	private void Start()
 	{
+		m_algoData.m_gameManager = this;
 		m_algorithm = new Algorithm(m_algoData);
 		m_inputTracker = new InputTracker(m_box);
 		m_remainingPosts = m_allPosts.ToList();
@@ -40,8 +41,8 @@ public class GameManager : MonoBehaviour
 
 		if (m_box.m_currentPost != null)
 		{
-			m_box.m_currentPost.m_watchTime += Time.deltaTime; 
-        }
+			m_box.m_currentPost.m_watchTime += Time.deltaTime;
+		}
 	}
 
 	public Post NextPost()
@@ -68,9 +69,9 @@ public class GameManager : MonoBehaviour
 
 	public Post PreviousPost(Post currentPost)
 	{
-        UpdateScoreFromWatchTime();
+		UpdateScoreFromWatchTime();
 
-        int index = GetIndexOfPreviousPost(currentPost) - 1;
+		int index = GetIndexOfPreviousPost(currentPost) - 1;
 
 		if (m_previousPosts.Count == 0 || index < 0)
 		{
@@ -103,25 +104,25 @@ public class GameManager : MonoBehaviour
 
 	void UpdateScoreFromWatchTime()
 	{
-		if(m_box.m_currentPost != null)
+		if (m_box.m_currentPost != null)
 		{
-            if (m_box.m_currentPost.m_watchTime < 3)
-            {
-                //do nothing
-            }
-            else if (m_box.m_currentPost.m_watchTime > 3 && m_box.m_currentPost.m_watchTime < 6)
-            {
-                m_algorithm.scores[m_box.m_currentPost.tag] += 1;
-				Debug.Log("watchtime adding "+2);
-            }
-            else if (m_box.m_currentPost.m_watchTime > 6)
-            {
-                m_algorithm.scores[m_box.m_currentPost.tag] += 3;
-                Debug.Log("watchtime adding " + 5);
-            }
+			if (m_box.m_currentPost.m_watchTime < 3)
+			{
+				//do nothing
+			}
+			else if (m_box.m_currentPost.m_watchTime > 3 && m_box.m_currentPost.m_watchTime < 6)
+			{
+				m_algorithm.scores[m_box.m_currentPost.tag] += 1;
+				Debug.Log("watchtime adding " + 2);
+			}
+			else if (m_box.m_currentPost.m_watchTime > 6)
+			{
+				m_algorithm.scores[m_box.m_currentPost.tag] += 3;
+				Debug.Log("watchtime adding " + 5);
+			}
 
 			m_algorithm.totalWatchTime[m_box.m_currentPost.tag] += m_box.m_currentPost.m_watchTime;
-            m_box.m_currentPost.m_watchTime = 0;
-        }
-    }
+			m_box.m_currentPost.m_watchTime = 0;
+		}
+	}
 }
