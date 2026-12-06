@@ -170,7 +170,9 @@ public class UI_Box : MonoBehaviour
 		var anchoredPosition = rectTransform.anchoredPosition;
 		anchoredPosition.y = 0;
 		rectTransform.anchoredPosition = anchoredPosition;
-		StartCoroutine(FadeIn());
+
+		if (this.isActiveAndEnabled)
+			StartCoroutine(FadeIn());
 	}
 
 	IEnumerator LikeEffect()

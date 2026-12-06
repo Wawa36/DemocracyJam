@@ -2,9 +2,7 @@ using UnityEngine;
 
 public class InputTracker
 {
-    public PLaySOunds sounds;
-
-    public enum DragDirection
+	public enum DragDirection
 	{
 		None,
 		Left,
@@ -44,7 +42,7 @@ public class InputTracker
 	float m_lastClickTime = 0f;
 
 	UI_Box m_box;
-
+	bool hadDrag = false;
 	public InputTracker(UI_Box box)
 	{
 		m_box = box;
@@ -66,8 +64,8 @@ public class InputTracker
 	void OnDragStarted()
 	{
 		m_dragStartPosition = Input.mousePosition;
-  
-    }
+		hadDrag = false;
+	}
 
 	void OnDragging()
 	{
@@ -75,14 +73,17 @@ public class InputTracker
 		var dragOffset = dragCurrentPosition.y - m_dragStartPosition.y;
 
 		if (Mathf.Abs(dragOffset) > 50)
+		{
 			m_box.Offset((dragOffset * 2) / 5);
+			hadDrag = true;
+		}
 	}
 
 	void OnDragEnded()
 	{
-     
 
-        var dragEndPosition = Input.mousePosition;
+
+		var dragEndPosition = Input.mousePosition;
 		var dragVector = dragEndPosition - m_dragStartPosition;
 
 		var dragDirection = GetDragDirection(dragVector);
@@ -105,7 +106,8 @@ public class InputTracker
 				break;
 		}
 
-		m_box.ResetOffset();
+		if (hadDrag)
+			m_box.ResetOffset();
 	}
 
 	DragDirection GetDragDirection(Vector3 dragVector)
