@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HE_grooming
   m_EditorClassIdentifier: Assembly-CSharp::Post
   m_images:
-  - {fileID: 2800000, guid: e87d2742b8c61f54a8649e873bf1996f, type: 3}
+  - {fileID: 2800000, guid: d77dd68ace368104ab082bd7e2838716, type: 3}
   tag: 0
   m_likes: 153k
   m_allowedAfterPhase: 3
