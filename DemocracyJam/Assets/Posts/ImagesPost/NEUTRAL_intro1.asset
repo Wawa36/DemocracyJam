@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Post
   m_images:
   - {fileID: 2800000, guid: ba363e039fda6f9408e4fd6c7f2d11ef, type: 3}
+  - {fileID: 2800000, guid: a184829fad1d4dd4a9c4ba5c44e1453e, type: 3}
   tag: 2
-  m_likes: 0
+  m_likes: 233k
   m_allowedAfterPhase: 0
+  m_showLikes: 1

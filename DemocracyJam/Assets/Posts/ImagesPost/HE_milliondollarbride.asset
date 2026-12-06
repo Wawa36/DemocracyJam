@@ -16,5 +16,5 @@ MonoBehaviour:
   - {fileID: 2800000, guid: 24216877d158d94408e939932005266c, type: 3}
   tag: 0
   m_likes: 45k
-  m_allowedAfterPhase: 0
+  m_allowedAfterPhase: 2
   m_showLikes: 1
