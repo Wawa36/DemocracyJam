@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HE_cake
   m_EditorClassIdentifier: Assembly-CSharp::Post
   m_images:
-  - {fileID: 2800000, guid: c52dd93be59ed154ea0e9900e51cb27a, type: 3}
+  - {fileID: 2800000, guid: 203ec933a7fe2e543a5c590445b43ad1, type: 3}
   tag: 0
   m_likes: 44k
   m_allowedAfterPhase: 3
