@@ -42,6 +42,9 @@ public class UI_Box : MonoBehaviour
 	[SerializeField]
 	Color m_grey;
 
+	[SerializeField]
+	Color m_fadeColor;
+
 	public void Initialize()
 	{
 		Next();
@@ -158,6 +161,7 @@ public class UI_Box : MonoBehaviour
 		var anchoredPosition = rectTransform.anchoredPosition;
 		anchoredPosition.y = offset;
 		rectTransform.anchoredPosition = anchoredPosition;
+		m_texture.color = Color.Lerp(Color.white, m_fadeColor, Mathf.Abs(offset) / 300f);
 	}
 
 	public void ResetOffset()
@@ -166,6 +170,7 @@ public class UI_Box : MonoBehaviour
 		var anchoredPosition = rectTransform.anchoredPosition;
 		anchoredPosition.y = 0;
 		rectTransform.anchoredPosition = anchoredPosition;
+		StartCoroutine(FadeIn());
 	}
 
 	IEnumerator LikeEffect()
@@ -184,5 +189,29 @@ public class UI_Box : MonoBehaviour
 			yield return null;
 		}
 		m_liked.transform.localScale = Vector3.one;
+	}
+
+	IEnumerator FadeIn()
+	{
+		m_texture.color = m_fadeColor;
+		var startOffset = -50f;
+		var endOffset = 0f;
+		var rectTransform = GetComponent<RectTransform>();
+		var anchoredPosition = rectTransform.anchoredPosition;
+		anchoredPosition.y = startOffset;
+		rectTransform.anchoredPosition = anchoredPosition;
+
+		float duration = 0.25f;
+		float elapsedTime = 0f;
+		while (elapsedTime < duration)
+		{
+			elapsedTime += Time.deltaTime;
+			float t = Mathf.Clamp01(elapsedTime / duration);
+			m_texture.color = Color.Lerp(m_fadeColor, Color.white, t);
+			anchoredPosition.y = Mathf.Lerp(startOffset, endOffset, t);
+			rectTransform.anchoredPosition = anchoredPosition;
+			yield return null;
+		}
+		m_texture.color = Color.white;
 	}
 }
