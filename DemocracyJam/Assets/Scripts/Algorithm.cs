@@ -186,6 +186,7 @@ public class AlgorithmData
 
 	public GameObject questionScreen;
 	public GameObject endScreen;
+	public GameObject creditsScreen;
 }
 
 
