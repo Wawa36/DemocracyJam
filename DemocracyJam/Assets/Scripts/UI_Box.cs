@@ -194,14 +194,14 @@ public class UI_Box : MonoBehaviour
 	IEnumerator FadeIn()
 	{
 		m_texture.color = m_fadeColor;
-		var startOffset = -50f;
+		var startOffset = -35f;
 		var endOffset = 0f;
 		var rectTransform = GetComponent<RectTransform>();
 		var anchoredPosition = rectTransform.anchoredPosition;
 		anchoredPosition.y = startOffset;
 		rectTransform.anchoredPosition = anchoredPosition;
 
-		float duration = 0.25f;
+		float duration = 0.15f;
 		float elapsedTime = 0f;
 		while (elapsedTime < duration)
 		{
